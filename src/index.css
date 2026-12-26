@@ -1,0 +1,495 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --rail: #080b11;
+    --canvas: #0a0e15;
+    --panel: #0e131c;
+    --line: rgba(148, 171, 210, 0.11);
+    --line-strong: rgba(148, 171, 210, 0.18);
+    --text: #e7edf8;
+    --muted: #8493a8;
+    --accent: #4d82ff;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    background: var(--rail);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--rail);
+    color: var(--text);
+    font-family: "Inter Variable", Inter, system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: rgba(77, 130, 255, 0.3);
+    color: #f5f8ff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(119, 160, 255, 0.9);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 140, 170, 0.18);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 140, 170, 0.32);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@layer components {
+  .akto-grid {
+    background-image:
+      linear-gradient(rgba(134, 157, 196, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(134, 157, 196, 0.032) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .surface {
+    @apply border border-white/[0.07] bg-ink-850;
+  }
+
+  .hairline {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-azure-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900;
+  }
+
+  .icon-button {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-mist-400 transition-colors duration-150 hover:border-white/[0.07] hover:bg-white/[0.045] hover:text-mist-100 focus-ring disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-azure-500 px-3.5 py-2 text-[13px] font-semibold text-white shadow-[0_6px_18px_-8px_rgba(77,130,255,.9)] transition-all duration-150 hover:bg-azure-400 active:translate-y-px disabled:bg-ink-600 disabled:text-mist-500 disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.09] bg-white/[0.035] px-3.5 py-2 text-[13px] font-medium text-mist-100 transition-colors duration-150 hover:border-white/[0.14] hover:bg-white/[0.06] disabled:opacity-40;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-mist-300 transition-colors hover:bg-white/[0.045] hover:text-mist-100 disabled:opacity-40;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-red-400/20 bg-red-500/10 px-3.5 py-2 text-[13px] font-medium text-red-300 transition-colors hover:bg-red-500/15 disabled:opacity-40;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-white/[0.09] bg-ink-950/60 px-3 py-2.5 text-[13.5px] text-mist-100 outline-none transition-all placeholder:text-mist-500/70 hover:border-white/[0.14] focus:border-azure-500/60 focus:ring-4 focus:ring-azure-500/10 disabled:opacity-50;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11.5px] font-semibold uppercase tracking-[0.09em] text-mist-400;
+  }
+
+  .kbd {
+    @apply inline-flex min-w-[20px] items-center justify-center rounded border border-white/[0.09] bg-white/[0.04] px-1.5 py-0.5 text-[10px] font-medium text-mist-400;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded-md bg-[linear-gradient(90deg,rgba(255,255,255,.035)_25%,rgba(255,255,255,.07)_37%,rgba(255,255,255,.035)_63%)] bg-[length:400%_100%];
+  }
+}
+
+/* Markdown */
+.akto-markdown {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #dbe4f2;
+  overflow-wrap: anywhere;
+}
+
+.akto-markdown > :first-child {
+  margin-top: 0;
+}
+
+.akto-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.akto-markdown p {
+  margin: 0.7em 0;
+}
+
+.akto-markdown h1,
+.akto-markdown h2,
+.akto-markdown h3,
+.akto-markdown h4 {
+  color: #f1f5fd;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  margin: 1.5em 0 0.6em;
+}
+
+.akto-markdown h1 {
+  font-size: 1.45em;
+}
+.akto-markdown h2 {
+  font-size: 1.25em;
+}
+.akto-markdown h3 {
+  font-size: 1.08em;
+}
+
+.akto-markdown a {
+  color: #8fb0ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(143, 176, 255, 0.3);
+  text-underline-offset: 3px;
+}
+
+.akto-markdown a:hover {
+  text-decoration-color: rgba(143, 176, 255, 0.8);
+}
+
+.akto-markdown strong {
+  color: #f0f4fc;
+  font-weight: 620;
+}
+
+.akto-markdown ul,
+.akto-markdown ol {
+  margin: 0.75em 0;
+  padding-left: 1.4em;
+}
+
+.akto-markdown ul {
+  list-style: disc;
+}
+.akto-markdown ol {
+  list-style: decimal;
+}
+
+.akto-markdown li {
+  margin: 0.28em 0;
+  padding-left: 0.15em;
+}
+
+.akto-markdown li::marker {
+  color: #5f7596;
+}
+
+.akto-markdown blockquote {
+  border-left: 2px solid rgba(77, 130, 255, 0.45);
+  margin: 1em 0;
+  padding: 0.1em 0 0.1em 1em;
+  color: #a6b4c8;
+}
+
+.akto-markdown hr {
+  border: 0;
+  border-top: 1px solid rgba(148, 171, 210, 0.13);
+  margin: 1.5em 0;
+}
+
+.akto-markdown table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(148, 171, 210, 0.14);
+  border-radius: 8px;
+  display: block;
+  margin: 1em 0;
+  max-width: 100%;
+  overflow-x: auto;
+  width: max-content;
+}
+
+.akto-markdown th,
+.akto-markdown td {
+  border-bottom: 1px solid rgba(148, 171, 210, 0.1);
+  border-right: 1px solid rgba(148, 171, 210, 0.1);
+  padding: 0.5em 0.8em;
+  text-align: left;
+}
+
+.akto-markdown th {
+  background: rgba(255, 255, 255, 0.025);
+  color: #e7edf8;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.akto-markdown tr:last-child td {
+  border-bottom: 0;
+}
+.akto-markdown th:last-child,
+.akto-markdown td:last-child {
+  border-right: 0;
+}
+
+.akto-markdown :not(pre) > code {
+  background: rgba(125, 151, 194, 0.11);
+  border: 1px solid rgba(148, 171, 210, 0.1);
+  border-radius: 4px;
+  color: #c5d6f6;
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: 0.84em;
+  padding: 0.13em 0.36em;
+}
+
+.akto-markdown pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 13px 15px;
+  background: transparent;
+}
+
+.akto-markdown pre code {
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #d7e2f4;
+}
+
+.akto-markdown .hljs-comment,
+.akto-markdown .hljs-quote {
+  color: #61718a;
+}
+.akto-markdown .hljs-keyword,
+.akto-markdown .hljs-selector-tag,
+.akto-markdown .hljs-literal {
+  color: #89a7ff;
+}
+.akto-markdown .hljs-string,
+.akto-markdown .hljs-attr {
+  color: #8ed0b0;
+}
+.akto-markdown .hljs-number,
+.akto-markdown .hljs-built_in {
+  color: #e3b778;
+}
+.akto-markdown .hljs-title,
+.akto-markdown .hljs-function {
+  color: #c6a7ff;
+}
+.akto-markdown .hljs-variable,
+.akto-markdown .hljs-template-variable {
+  color: #e89aad;
+}
+
+/* OLED theme: true-black surfaces while preserving the same high-contrast system. */
+html[data-theme="oled"] {
+  --rail: #000000;
+  --canvas: #000000;
+}
+
+html[data-theme="oled"] body {
+  background: #000000;
+}
+
+html[data-theme="oled"] .bg-ink-950 {
+  background-color: #000000;
+}
+html[data-theme="oled"] .bg-ink-900 {
+  background-color: #000000;
+}
+html[data-theme="oled"] .bg-ink-850 {
+  background-color: #050505;
+}
+html[data-theme="oled"] .bg-ink-800 {
+  background-color: #090909;
+}
+html[data-theme="oled"] .bg-ink-750 {
+  background-color: #0d0d0d;
+}
+html[data-theme="oled"] .from-ink-950 {
+  --tw-gradient-from: #000000;
+}
+html[data-theme="oled"] .via-ink-950 {
+  --tw-gradient-via: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   Appearance backdrops
+   -------------------------------------------------------------------------- */
+
+/* Aurora: slow drifting colour fields, no image assets or libraries. */
+@keyframes akto-aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vmax, 4vmax, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-4vmax, 7vmax, 0) scale(0.96);
+  }
+}
+
+.akto-aurora-blob {
+  position: absolute;
+  height: 62vmax;
+  width: 62vmax;
+  border-radius: 9999px;
+  opacity: 0.55;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.akto-aurora-a {
+  top: -24vmax;
+  left: -16vmax;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(77, 130, 255, 0.55),
+    transparent 66%
+  );
+  animation: akto-aurora-drift 27s ease-in-out infinite alternate;
+}
+
+.akto-aurora-b {
+  right: -20vmax;
+  top: -10vmax;
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(139, 92, 246, 0.45),
+    transparent 68%
+  );
+  animation: akto-aurora-drift 33s ease-in-out infinite alternate-reverse;
+}
+
+.akto-aurora-c {
+  bottom: -28vmax;
+  left: 22vmax;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(45, 212, 191, 0.32),
+    transparent 70%
+  );
+  animation: akto-aurora-drift 38s ease-in-out infinite alternate;
+}
+
+/* Nebula: soft colour glows behind the canvas star field. */
+@keyframes akto-nebula-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+
+.akto-nebula-glow {
+  position: absolute;
+  height: 70vmax;
+  width: 70vmax;
+  border-radius: 9999px;
+  filter: blur(90px);
+  animation: akto-nebula-pulse 18s ease-in-out infinite;
+}
+
+.akto-nebula-left {
+  top: -30vmax;
+  left: -25vmax;
+  background: radial-gradient(
+    circle,
+    rgba(56, 89, 199, 0.42),
+    transparent 64%
+  );
+}
+
+.akto-nebula-right {
+  bottom: -34vmax;
+  right: -28vmax;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.34),
+    transparent 66%
+  );
+}
+
+/* When a backdrop is active, primary surfaces turn translucent so it shows
+   through, while cards and menus keep their solid, high-contrast fill. */
+html[data-background] .akto-chrome {
+  background-color: rgba(7, 10, 16, 0.72);
+  backdrop-filter: blur(16px);
+}
+
+html[data-background] .bg-ink-950 {
+  background-color: rgba(6, 8, 13, 0.72);
+}
+
+html[data-theme="oled"][data-background] .akto-chrome {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme="oled"][data-background] .bg-ink-950 {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
