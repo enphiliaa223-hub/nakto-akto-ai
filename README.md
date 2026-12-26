@@ -1,3 +1,33 @@
+<!-- ENRICHED-HEADER-START -->
+<div align="center">
+
+**English** | [Bahasa Indonesia](README.id.md)
+
+![AKTO AI banner](assets/banner.svg)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white) ![Node.js](https://img.shields.io/badge/Nodejs-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+</div>
+
+## Overview
+
+AKTO AI is a private single-owner AI workspace built with React + TypeScript + Vite, Vercel API functions, and Supabase. It supports many providers (OpenRouter, OpenAI, OpenAI-compatible, Anthropic, Google Gemini) with encrypted keys, streaming chat, reasoning presets, persistent conversation history, token budgets, and strict owner-only access.
+
+| Detail | Information |
+|---|---|
+| Created | 22 October 2026 (estimated from file metadata) |
+| Backup snapshot | 26 December 2026 |
+| Author | Muhammad Reinaldi ([@enphiliaa223-hub](https://github.com/enphiliaa223-hub)) |
+| Languages & tech | TypeScript, React, Vite, Node.js, Supabase, SQL, CSS |
+| Status | Active — source builds and tests pass; live deployment unverified |
+| License | Not specified — contact the author before use |
+
+**Download:** source code is available in the [Releases](../../releases) tab (zip/tar.gz) or clone `https://github.com/enphiliaa223-hub/nakto-akto-ai.git`. A visual preview lives at `assets/preview.svg`; the Indonesian version is in [README.id.md](README.id.md).
+
+---
+
+<!-- ENRICHED-HEADER-END -->
+
 # AKTO AI
 
 A private, single-owner AI workspace for talking to many model providers from one polished interface. It ships as a React application with Vercel API functions and Supabase for authentication, persistence, and row-level security. Provider API keys are encrypted with AES-256-GCM and never leave the server after they are saved.
